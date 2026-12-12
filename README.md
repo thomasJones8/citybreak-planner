@@ -27,7 +27,10 @@ Full-stack web application for planning weekend trips by combining weather forec
 
 ## Team
 
-TBA
+@chox7
+@matignat
+@romateusz
+@thomasJones8
 
 ## Setup (WIP)
 
