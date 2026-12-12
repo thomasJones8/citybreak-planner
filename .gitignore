@@ -1,6 +1,18 @@
-*.class
-*.tasty
-*.log
+# Local environment variables (keep .env.example in repo)
+.env
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
-hs_err_pid*
+# Scala and sbt build artifacts
+target/
+project/target/
+project/project/
+.bsp/
+.metals/
+.bloop/
+
+# IntelliJ IDEA files
+.idea/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
