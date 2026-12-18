@@ -1,0 +1,10 @@
+name := "citybreak-planner"
+version := "0.1.0"
+scalaVersion := "3.3.4"
+
+lazy val root = (project in file(".")).enablePlugins(PlayScala)
+
+libraryDependencies ++= Seq(
+  guice,
+  "org.xerial" % "sqlite-jdbc" % "3.46.1.0"
+)
