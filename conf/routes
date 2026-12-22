@@ -1,0 +1,5 @@
+GET     /api/plan                controllers.CityBreakController.getPlan(city: String, date: String)
+POST    /api/favorites           controllers.CityBreakController.saveFavorite()
+GET     /api/favorites           controllers.CityBreakController.listFavorites()
+DELETE  /api/favorites/:id       controllers.CityBreakController.deleteFavorite(id: String)
+GET     /api/history             controllers.CityBreakController.getHistory()
