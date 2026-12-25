@@ -6,5 +6,6 @@ lazy val root = (project in file(".")).enablePlugins(PlayScala)
 
 libraryDependencies ++= Seq(
   guice,
-  "org.xerial" % "sqlite-jdbc" % "3.46.1.0"
+  "org.xerial" % "sqlite-jdbc" % "3.46.1.0",
+  "org.scalatest" %% "scalatest-funsuite" % "3.2.19" % Test
 )
