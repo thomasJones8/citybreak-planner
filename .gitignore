@@ -17,11 +17,6 @@ project/project/
 .bsp/
 project/metals.sbt
 
-# Visual Studio Code
 .vscode/
-
-# macOS
 .DS_Store
-
-# Environment variables
 .env
