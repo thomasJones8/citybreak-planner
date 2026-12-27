@@ -10,3 +10,18 @@ project/target/
 project/project/
 *.db
 .idea/
+
+# Scala Metals and Bloop
+.metals/
+.bloop/
+.bsp/
+project/metals.sbt
+
+# Visual Studio Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Environment variables
+.env
