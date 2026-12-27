@@ -12,6 +12,7 @@ object TicketmasterParser {
     (__ \ "dates" \ "start" \ "localDate").read[String]
   )(EventInfo.apply)
 
+  // Parses the Ticketmaster API response into a list of EventInfo objects
   def parse(response: JsValue): JsResult[List[EventInfo]] = {
     val events = response \ "_embedded" \ "events"
     // Ticketmaster can omit _embedded when a search has no results.
