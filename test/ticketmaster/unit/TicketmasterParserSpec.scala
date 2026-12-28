@@ -69,4 +69,33 @@ class TicketmasterParserSpec extends AnyFunSuite {
     val response = Json.obj("_embedded" -> Json.obj("events" -> Json.arr(incompleteEvent)))
     assert(TicketmasterParser.parse(response).isError)
   }
+
+  test("reads optional details and the lowest ticket price in the first currency") {
+    val detailed = event("1", "Jazz").deepMerge(Json.obj(
+      "dates" -> Json.obj("start" -> Json.obj("localTime" -> "19:30:00")),
+      "classifications" -> Json.arr(Json.obj("segment" -> Json.obj("name" -> "Music"))),
+      "url" -> "https://example.org/tickets",
+      "images" -> Json.arr(Json.obj("url" -> " "), Json.obj("url" -> "https://example.org/photo.jpg")),
+      "priceRanges" -> Json.arr(
+        Json.obj("min" -> 100, "currency" -> "PLN"),
+        Json.obj("min" -> 15, "currency" -> "EUR"),
+        Json.obj("min" -> 49.99, "currency" -> "PLN")
+      )
+    ))
+    val response = Json.obj("_embedded" -> Json.obj("events" -> Json.arr(detailed)))
+    val expected = EventInfo("1", "Jazz", "Arena", "2026-12-30",
+      Some("19:30:00"), Some("Music"), Some("https://example.org/tickets"),
+      Some("https://example.org/photo.jpg"), Some(BigDecimal("49.99")), Some("PLN"))
+    assert(TicketmasterParser.parse(response) == JsSuccess(List(expected)))
+  }
+
+  test("keeps an event with malformed optional fields") {
+    val partial = event("1", "Jazz") ++ Json.obj(
+      "url" -> false, "images" -> "invalid", "classifications" -> Json.arr(),
+      "priceRanges" -> Json.arr(Json.obj("min" -> "unknown"), Json.obj("min" -> -1))
+    )
+    val response = Json.obj("_embedded" -> Json.obj("events" -> Json.arr(partial)))
+    assert(TicketmasterParser.parse(response) ==
+      JsSuccess(List(EventInfo("1", "Jazz", "Arena", "2026-12-30"))))
+  }
 }
