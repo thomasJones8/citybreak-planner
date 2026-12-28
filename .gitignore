@@ -10,3 +10,13 @@ project/target/
 project/project/
 *.db
 .idea/
+
+# Scala Metals and Bloop
+.metals/
+.bloop/
+.bsp/
+project/metals.sbt
+
+.vscode/
+.DS_Store
+.env

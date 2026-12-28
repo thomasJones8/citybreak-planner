@@ -7,7 +7,18 @@ object WeatherInfo {
   given OFormat[WeatherInfo] = Json.format[WeatherInfo]
 }
 
-case class EventInfo(id: String, name: String, venue: String, date: String)
+case class EventInfo(
+  id: String,
+  name: String,
+  venue: String,
+  date: String,
+  time: Option[String] = None,
+  category: Option[String] = None,
+  ticketUrl: Option[String] = None,
+  imageUrl: Option[String] = None,
+  minPrice: Option[BigDecimal] = None,
+  currency: Option[String] = None
+)
 object EventInfo {
   given OFormat[EventInfo] = Json.format[EventInfo]
 }
